@@ -1,0 +1,81 @@
+import React, { useReducer } from 'react'
+
+
+const initialState = {
+  name: "",
+  email: "",
+  phone: "",
+  address: "",
+  city: "",
+  state: "",
+  country: "",
+  zip: "",
+  dob: "",
+  gender: ""
+}
+
+function formReducer(state, action) {
+  switch (action.type) {
+    case "UPDATE FIELD":
+      return {
+        ...state,
+        [action.field]: action.value
+      }
+
+    case "RESET":
+      return initialState
+
+    default:
+      return state
+  }
+}
+
+export default function Task10() {
+
+  const [formData, dispatch] = useReducer(formReducer, initialState)
+
+  const handleChange = (e) => {
+    dispatch({
+      type: "UPDATE FIELD",
+      field: e.target.name,
+      value: e.target.value
+    })
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    console.log(formData)
+    alert("Form submitted successfully")
+  }
+
+  return (
+    <div >
+      
+      <h2 style={{ textAlign: "center" }}>User Form</h2>
+
+      <form onSubmit={handleSubmit} >
+
+        <input name="name" placeholder="Name" onChange={handleChange} />
+        <input name="email" placeholder="Email" onChange={handleChange} />
+        <input name="phone" placeholder="Phone Number" onChange={handleChange} />
+        <input name="address" placeholder="Address" onChange={handleChange} />
+        <input name="city" placeholder="City" onChange={handleChange} />
+        <input name="state" placeholder="State" onChange={handleChange} />
+        <input name="country" placeholder="Country" onChange={handleChange} />
+        <input name="zip" placeholder="Zip Code" onChange={handleChange} />
+        
+        <input type="date" name="dob" onChange={handleChange} />
+
+        <select name="gender" onChange={handleChange}>
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+
+        <button type="submit">Submit</button>
+
+      </form>
+
+    </div>
+  )
+}
